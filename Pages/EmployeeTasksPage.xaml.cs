@@ -10,6 +10,7 @@ namespace ZamZamApp.Pages
         private bool _isLoading;
         private bool _isCreating;
         private long? _editingTaskId;
+        private EmployeeTaskItem? _previewingTask;
         private bool _isInitializing = true;
 
         public EmployeeTasksPage()
@@ -145,20 +146,51 @@ namespace ZamZamApp.Pages
             await LoadTasksAsync();
         }
 
-        private async void OnPreviewTaskClicked(object? sender, EventArgs e)
+        private void OnPreviewTaskClicked(object? sender, EventArgs e)
         {
             if (sender is not Button button || button.CommandParameter is not EmployeeTaskItem task)
                 return;
 
-            string details =
-                $"Task ID: #{task.Id}\n" +
-                $"Title: {task.Title}\n" +
-                $"Employee: {task.EmployeeName} (ID: {task.EmployeeId})\n" +
-                $"Scheduled: {task.ScheduledOnDisplay}\n" +
-                $"Status: {task.StatusDisplay}\n" +
-                $"Description:\n{(string.IsNullOrWhiteSpace(task.Description) ? "-" : task.Description)}";
+            _previewingTask = task;
+            PreviewTaskIdLabel.Text = $"#{task.Id}";
+            PreviewTitleLabel.Text = string.IsNullOrWhiteSpace(task.Title) ? "Untitled Task" : task.Title;
+            PreviewEmployeeLabel.Text = string.IsNullOrWhiteSpace(task.EmployeeName) ? "-" : task.EmployeeName;
+            PreviewEmployeeIdLabel.Text = $"Employee ID: {task.EmployeeId}";
+            PreviewScheduledLabel.Text = task.ScheduledOnDisplay;
+            PreviewDescriptionLabel.Text = string.IsNullOrWhiteSpace(task.Description)
+                ? "No description provided."
+                : task.Description;
 
-            await DisplayAlertAsync("Task Preview", details, "Close");
+            bool isActive = task.Status == 1;
+            Color statusColor = isActive ? Color.FromArgb("#10B981") : Color.FromArgb("#F59E0B");
+            Color statusBgLight = isActive ? Color.FromArgb("#ECFDF5") : Color.FromArgb("#FFFBEB");
+            Color statusBgDark = isActive ? Color.FromArgb("#064E3B") : Color.FromArgb("#422006");
+            bool isDark = Application.Current?.RequestedTheme == AppTheme.Dark;
+
+            PreviewStatusLabel.Text = task.StatusDisplay;
+            PreviewStatusLabel.TextColor = statusColor;
+            PreviewStatusDot.Fill = statusColor;
+            PreviewStatusBorder.Stroke = statusColor;
+            PreviewStatusBorder.BackgroundColor = isDark ? statusBgDark : statusBgLight;
+
+            PreviewTaskOverlay.IsVisible = true;
+        }
+
+        private void OnClosePreviewClicked(object? sender, EventArgs e)
+        {
+            PreviewTaskOverlay.IsVisible = false;
+            _previewingTask = null;
+        }
+
+        private void OnPreviewEditClicked(object? sender, EventArgs e)
+        {
+            if (_previewingTask == null || _isLoading)
+                return;
+
+            var task = _previewingTask;
+            PreviewTaskOverlay.IsVisible = false;
+            _previewingTask = null;
+            OpenEditTaskForm(task);
         }
 
         private async void OnDeleteTaskClicked(object? sender, EventArgs e)
@@ -233,6 +265,11 @@ namespace ZamZamApp.Pages
             if (_isLoading || sender is not Button button || button.CommandParameter is not EmployeeTaskItem task)
                 return;
 
+            OpenEditTaskForm(task);
+        }
+
+        private void OpenEditTaskForm(EmployeeTaskItem task)
+        {
             _editingTaskId = task.Id;
             TaskFormTitleLabel.Text = $"Update Task #{task.Id}";
             CreateSubmitButton.Text = "Update Task";

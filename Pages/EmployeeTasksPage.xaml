@@ -529,6 +529,229 @@
             </Border>
         </Grid>
 
+        <!-- 5. Modern Task Preview Popup Overlay -->
+        <Grid
+            Grid.RowSpan="3"
+            x:Name="PreviewTaskOverlay"
+            IsVisible="False"
+            BackgroundColor="#80000000"
+            Margin="-16,-20,-16,-16"
+            Padding="16">
+            <Border
+                Stroke="{AppThemeBinding Light={StaticResource BorderSubtleLight}, Dark={StaticResource BorderSubtleDark}}"
+                StrokeShape="RoundRectangle 20"
+                StrokeThickness="1"
+                Padding="0"
+                MaximumWidthRequest="440"
+                HorizontalOptions="Fill"
+                VerticalOptions="Center"
+                BackgroundColor="{AppThemeBinding Light={StaticResource CardBgLight}, Dark={StaticResource CardBgDark}}">
+                <Border.Shadow>
+                    <Shadow Brush="#30000000" Offset="0,8" Radius="20" Opacity="0.9" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="0">
+                    <!-- Branded Header Banner -->
+                    <Border
+                        StrokeThickness="0"
+                        BackgroundColor="{StaticResource BrandPrimary}"
+                        StrokeShape="RoundRectangle 19,19,0,0"
+                        Padding="18,14">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" VerticalOptions="Center">
+                            <Border
+                                Grid.Column="0"
+                                BackgroundColor="#26FFFFFF"
+                                Stroke="#40FFFFFF"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="8,3"
+                                VerticalOptions="Center">
+                                <Label
+                                    x:Name="PreviewTaskIdLabel"
+                                    Text="#0"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource White}"
+                                    VerticalOptions="Center" />
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="1">
+                                <Label
+                                    Text="Task Preview"
+                                    FontSize="16"
+                                    FontAttributes="Bold"
+                                    TextColor="{StaticResource White}" />
+                                <Label
+                                    Text="Employee task details"
+                                    FontSize="11"
+                                    TextColor="#CCFFFFFF" />
+                            </VerticalStackLayout>
+
+                            <Button
+                                Grid.Column="2"
+                                Text="✕"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource White}"
+                                BackgroundColor="#20FFFFFF"
+                                CornerRadius="16"
+                                WidthRequest="32"
+                                HeightRequest="32"
+                                Padding="0"
+                                Clicked="OnClosePreviewClicked" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Scrollable Content -->
+                    <ScrollView MaximumHeightRequest="460">
+                        <VerticalStackLayout Padding="18,16" Spacing="14">
+                            <!-- Title + Status Badge -->
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" VerticalOptions="Center">
+                                <Label
+                                    Grid.Column="0"
+                                    x:Name="PreviewTitleLabel"
+                                    Text="Task Title"
+                                    FontSize="18"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource Gray950}, Dark={StaticResource White}}"
+                                    VerticalOptions="Center" />
+
+                                <Border
+                                    Grid.Column="1"
+                                    x:Name="PreviewStatusBorder"
+                                    StrokeThickness="1"
+                                    Stroke="{StaticResource SuccessGreen}"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource SuccessGreenBg}, Dark=#064E3B}"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="10,4"
+                                    VerticalOptions="Center">
+                                    <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                                        <Ellipse
+                                            x:Name="PreviewStatusDot"
+                                            WidthRequest="7"
+                                            HeightRequest="7"
+                                            Fill="{StaticResource SuccessGreen}"
+                                            VerticalOptions="Center" />
+                                        <Label
+                                            x:Name="PreviewStatusLabel"
+                                            Text="Active"
+                                            FontSize="11"
+                                            FontAttributes="Bold"
+                                            TextColor="{StaticResource SuccessGreen}"
+                                            VerticalOptions="Center" />
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </Grid>
+
+                            <!-- Metadata Cards -->
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                                <Border
+                                    Grid.Column="0"
+                                    Stroke="{AppThemeBinding Light={StaticResource BorderSubtleLight}, Dark={StaticResource BorderSubtleDark}}"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="1"
+                                    Padding="12,10"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource InputBgLight}, Dark={StaticResource InputBgDark}}">
+                                    <VerticalStackLayout Spacing="3">
+                                        <Label
+                                            Text="👤 EMPLOYEE"
+                                            FontSize="10"
+                                            FontAttributes="Bold"
+                                            TextColor="{AppThemeBinding Light={StaticResource TextMutedLight}, Dark={StaticResource TextMutedDark}}" />
+                                        <Label
+                                            x:Name="PreviewEmployeeLabel"
+                                            Text="-"
+                                            FontSize="13"
+                                            FontAttributes="Bold"
+                                            LineBreakMode="TailTruncation"
+                                            TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                                        <Label
+                                            x:Name="PreviewEmployeeIdLabel"
+                                            Text="ID: -"
+                                            FontSize="11"
+                                            TextColor="{AppThemeBinding Light={StaticResource TextMutedLight}, Dark={StaticResource TextMutedDark}}" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border
+                                    Grid.Column="1"
+                                    Stroke="{AppThemeBinding Light={StaticResource BorderSubtleLight}, Dark={StaticResource BorderSubtleDark}}"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="1"
+                                    Padding="12,10"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource InputBgLight}, Dark={StaticResource InputBgDark}}">
+                                    <VerticalStackLayout Spacing="3">
+                                        <Label
+                                            Text="🗓️ SCHEDULED"
+                                            FontSize="10"
+                                            FontAttributes="Bold"
+                                            TextColor="{AppThemeBinding Light={StaticResource TextMutedLight}, Dark={StaticResource TextMutedDark}}" />
+                                        <Label
+                                            x:Name="PreviewScheduledLabel"
+                                            Text="-"
+                                            FontSize="13"
+                                            FontAttributes="Bold"
+                                            TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource White}}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+
+                            <!-- Description Section -->
+                            <VerticalStackLayout Spacing="6">
+                                <Label
+                                    Text="📝 DESCRIPTION"
+                                    FontSize="10"
+                                    FontAttributes="Bold"
+                                    TextColor="{AppThemeBinding Light={StaticResource TextMutedLight}, Dark={StaticResource TextMutedDark}}" />
+                                <Border
+                                    Stroke="{AppThemeBinding Light={StaticResource BorderSubtleLight}, Dark={StaticResource BorderSubtleDark}}"
+                                    StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="1"
+                                    Padding="14,12"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource InputBgLight}, Dark={StaticResource InputBgDark}}">
+                                    <Label
+                                        x:Name="PreviewDescriptionLabel"
+                                        Text="-"
+                                        FontSize="13"
+                                        LineHeight="1.35"
+                                        TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark={StaticResource Gray200}}" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </ScrollView>
+
+                    <!-- Footer Actions -->
+                    <BoxView
+                        HeightRequest="1"
+                        Color="{AppThemeBinding Light={StaticResource BorderSubtleLight}, Dark={StaticResource BorderSubtleDark}}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Padding="18,12">
+                        <Button
+                            Grid.Column="0"
+                            Text="✏️ Edit Task"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource BrandPrimary}"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource BrandPrimaryLight}, Dark=#0A2540}"
+                            BorderColor="{StaticResource BrandPrimary}"
+                            BorderWidth="1"
+                            CornerRadius="10"
+                            HeightRequest="40"
+                            Clicked="OnPreviewEditClicked" />
+                        <Button
+                            Grid.Column="1"
+                            Text="Close"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource White}"
+                            BackgroundColor="{StaticResource BrandPrimary}"
+                            CornerRadius="10"
+                            HeightRequest="40"
+                            Clicked="OnClosePreviewClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
     </Grid>
 
 </ContentPage>
