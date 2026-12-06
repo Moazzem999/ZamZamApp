@@ -29,7 +29,7 @@
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<!-- Display name -->
-		<ApplicationTitle>ZamZamApp</ApplicationTitle>
+		<ApplicationTitle>RigidPro</ApplicationTitle>
 
 		<!-- App Identifier -->
 		<ApplicationId>com.companyname.zamzamapp</ApplicationId>
