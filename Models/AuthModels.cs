@@ -57,5 +57,14 @@ namespace ZamZamApp.Models
 
         [JsonPropertyName("employeeId")]
         public long EmployeeId { get; set; }
+
+        [JsonPropertyName("companyId")]
+        public long? CompanyId { get; set; }
+
+        [JsonPropertyName("companyName")]
+        public string CompanyName { get; set; } = string.Empty;
+
+        [JsonPropertyName("isSuperAdmin")]
+        public bool IsSuperAdmin { get; set; }
     }
 }
