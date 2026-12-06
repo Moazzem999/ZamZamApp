@@ -2,7 +2,7 @@ namespace ZamZamApp.Services
 {
     public static class AppSettings
     {
-        public const string DefaultBaseUrl = "https://api.zztbl.com";
+        public const string DefaultBaseUrl = "https://api.rigidprosoft.com";
         private const string PrefBaseUrl = "ZamZam_BaseUrl";
 
         public static string BaseUrl
