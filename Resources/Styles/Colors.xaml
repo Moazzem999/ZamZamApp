@@ -5,12 +5,12 @@
 
     <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
 
-    <Color x:Key="Primary">#512BD4</Color>
-    <Color x:Key="PrimaryDark">#ac99ea</Color>
+    <Color x:Key="Primary">#004A8F</Color>
+    <Color x:Key="PrimaryDark">#38BDF8</Color>
     <Color x:Key="PrimaryDarkText">#242424</Color>
-    <Color x:Key="Secondary">#DFD8F7</Color>
-    <Color x:Key="SecondaryDarkText">#9880e5</Color>
-    <Color x:Key="Tertiary">#2B0B98</Color>
+    <Color x:Key="Secondary">#D6EEFF</Color>
+    <Color x:Key="SecondaryDarkText">#0077CC</Color>
+    <Color x:Key="Tertiary">#002B5C</Color>
 
     <Color x:Key="White">White</Color>
     <Color x:Key="Black">Black</Color>
@@ -42,10 +42,10 @@
     <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
     <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
 
-    <!-- Enterprise Modern Color Palette -->
-    <Color x:Key="BrandPrimary">#4F46E5</Color>
-    <Color x:Key="BrandPrimaryLight">#EEF2FF</Color>
-    <Color x:Key="BrandAccent">#06B6D4</Color>
+    <!-- Enterprise Modern Color Palette (RigidPro Logo Navy & Cyan) -->
+    <Color x:Key="BrandPrimary">#004A8F</Color>
+    <Color x:Key="BrandPrimaryLight">#E6F4FF</Color>
+    <Color x:Key="BrandAccent">#00B8F4</Color>
     <Color x:Key="SuccessGreen">#10B981</Color>
     <Color x:Key="SuccessGreenBg">#ECFDF5</Color>
     <Color x:Key="WarningAmber">#F59E0B</Color>

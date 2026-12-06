@@ -395,7 +395,7 @@
                                     Grid.Column="1"
                                     StrokeThickness="1"
                                     Stroke="{StaticResource BrandPrimary}"
-                                    BackgroundColor="{AppThemeBinding Light=#EEF2FF, Dark=#1E1B4B}"
+                                    BackgroundColor="{AppThemeBinding Light={StaticResource BrandPrimaryLight}, Dark=#0A2540}"
                                     StrokeShape="RoundRectangle 10"
                                     Padding="8,3"
                                     VerticalOptions="Center">
@@ -562,7 +562,7 @@
                         Clicked="OnSaveClicked"
                         Margin="0,8,0,0">
                         <Button.Shadow>
-                            <Shadow Brush="#304F46E5" Offset="0,4" Radius="8" Opacity="0.8" />
+                            <Shadow Brush="#30004A8F" Offset="0,4" Radius="8" Opacity="0.8" />
                         </Button.Shadow>
                     </Button>
 
